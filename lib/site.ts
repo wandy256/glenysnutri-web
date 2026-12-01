@@ -14,3 +14,7 @@ export const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(LUG
 
 /** Enlace de WhatsApp con un mensaje ya escrito. */
 export const whatsapp = (texto: string) => `https://wa.me/18295980131?text=${encodeURIComponent(texto)}`;
+
+export const NUTRITION_WHATSAPP_URL = whatsapp(
+  "Hola, Dra. Glenys. Me interesa una consulta privada de nutrición clínica. ¿Podrían indicarme los horarios disponibles?",
+);

@@ -180,7 +180,7 @@ h1 { margin: 0; font-family: "Fraunces", serif; font-size: clamp(56px, 5.2vw, 82
 .specialty-card ul { min-height: 172px; margin: 0 0 30px; padding: 0; list-style: none; }
 .specialty-card li { padding: 11px 0; display: flex; gap: 10px; border-bottom: 1px solid rgba(48,39,32,.1); color: var(--muted); font-size: 14px; }
 .specialty-card li::before { content: "✓"; color: var(--green-dark); font-weight: 700; }
-.specialty-card > a { color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.specialty-card > a:not(.button) { color: var(--green-dark); font-size: 13px; font-weight: 700; }
 
 .blog-section { background: var(--canvas); }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }

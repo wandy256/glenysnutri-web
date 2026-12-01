@@ -4,7 +4,7 @@ import { Contador, Motion } from "./Motion";
 import { BlogSection, GallerySection, InstagramCarousel, NewsletterForm } from "./InteractiveSections";
 import { SiteFooter, SiteHeader, WhatsAppFloat } from "./SiteChrome";
 import { buildPostList } from "../lib/posts";
-import { CENTRO, DIRECCION, HORARIO, INSTAGRAM_URL, MAP_EMBED, MAP_URL, TELEFONO, WHATSAPP_URL } from "../lib/site";
+import { CENTRO, DIRECCION, HORARIO, INSTAGRAM_URL, MAP_EMBED, MAP_URL, NUTRITION_WHATSAPP_URL, TELEFONO, WHATSAPP_URL } from "../lib/site";
 
 const preguntas: Array<{ p: string; r: string }> = [
   { p: "¿Cómo agendo una consulta?", r: `Escríbenos por WhatsApp al ${TELEFONO}. Te respondemos para confirmar el día y la hora que mejor te convengan.` },
@@ -59,17 +59,17 @@ export default async function Home() {
         <section className="hero" id="inicio">
           <div className="story-rail" aria-hidden="true"><span /></div>
           <div className="hero-copy">
-            <p className="eyebrow" data-reveal>Pediatría + Nutrición clínica · San Cristóbal</p>
+            <p className="eyebrow" data-reveal>Dra. Glenys Nina Cuevas · San Cristóbal</p>
             <h1 className="hero-title">
-              <span className="line"><span>Cuidar su infancia<span className="dot dot-green">.</span></span></span>
-              <span className="line"><span>Nutrir su futuro<span className="dot dot-pink">.</span></span></span>
+              <span className="line"><span>Consulta privada de</span></span>
+              <span className="line"><span>nutrición clínica<span className="dot dot-pink">.</span></span></span>
             </h1>
             <p className="hero-intro" data-reveal style={{ ["--d" as string]: "500ms" }}>
-              Soy la Dra. Glenys Nina Cuevas, pediatra y nutrióloga pediátrica con 18 años de
-              experiencia. Acompaño a las familias con una atención cercana y basada en evidencia.
+              Acompaño a niños, adolescentes y adultos a mejorar su alimentación y su salud
+              nutricional, con seguimiento adaptado a sus necesidades en cada etapa.
             </p>
             <div className="hero-buttons" data-reveal style={{ ["--d" as string]: "650ms" }}>
-              <a className="button button-green" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar consulta</a>
+              <a className="button button-green" href={NUTRITION_WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar nutrición por WhatsApp</a>
               <a className="text-link" href="#primera-consulta">Cómo es tu primera consulta <span>→</span></a>
             </div>
           </div>
@@ -173,7 +173,7 @@ export default async function Home() {
             </article>
             <article className="specialty-card specialty-nutrition">
               <div className="specialty-number">02</div>
-              <p>Nutrición clínica</p>
+              <p>Consulta privada de nutrición clínica</p>
               <h3>Alimentación que respeta su realidad</h3>
               <ul>
                 <li>Evaluación nutricional infantil</li>
@@ -181,7 +181,7 @@ export default async function Home() {
                 <li>Orientación para hábitos saludables</li>
                 <li>Planes adaptados a necesidades específicas</li>
               </ul>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Consultar disponibilidad →</a>
+              <a className="button button-green" href={NUTRITION_WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar nutrición por WhatsApp</a>
             </article>
             <article className="specialty-card specialty-adults">
               <div className="specialty-number">03</div>
