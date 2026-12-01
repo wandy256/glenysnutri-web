@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Contador, Motion } from "./Motion";
 import { BlogSection, GallerySection, InstagramCarousel, NewsletterForm } from "./InteractiveSections";
@@ -30,7 +31,7 @@ const datosEstructurados = [
     name: "Dra. Glenys Nina Cuevas",
     description: "Pediatra y nutrióloga clínica en San Cristóbal, República Dominicana.",
     url: "https://glenysnutri.com/",
-    image: "https://glenysnutri.com/assets/hero-doctor.jpg",
+    image: "https://glenysnutri.com/assets/dra-glenys-portada.webp",
     telephone: "+1-829-598-0131",
     medicalSpecialty: ["Pediatric", "DietNutrition", "PrimaryCare"],
     alumniOf: ["Universidad Autónoma de Santo Domingo (UASD)", "Instituto Tecnológico de Santo Domingo (INTEC)"],
@@ -76,8 +77,8 @@ export default async function Home() {
           <div className="hero-visual" data-reveal="zoom">
             <div className="organic-shape" />
             <span className="float-dot fd-1" aria-hidden="true" /><span className="float-dot fd-2" aria-hidden="true" /><svg className="float-leaf" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M20 3C10 3 4 8 4 15c0 2 .6 3.6 1.4 4.8L3 22l1.4 1.4 2.4-2.5C8 21.6 9.6 22 11 22c7 0 11-7 9-19Zm-9 16.5c-1 0-2-.2-2.8-.7C11 16 13.7 13 17 10.5c-3.8 1.6-7 4.3-9.3 7.2A6.6 6.6 0 0 1 7 15c0-5 4-9 11-9.4.8 8-2.6 13.9-7 13.9Z"/></svg>
-            <div className="portrait-card">
-              <Image className="hero-photo" src="/assets/hero-doctor.webp" width={900} height={1125} alt="Atención pediátrica y nutricional" priority unoptimized />
+            <div className="portrait-card branded-photo">
+              <Image className="hero-photo" src="/assets/dra-glenys-portada.webp" width={900} height={1125} alt="Dra. Glenys Nina Cuevas con bata blanca" priority unoptimized />
             </div>
             {ultimo ? (
               <a className="floating-story" href={`/blog/${ultimo.slug}/`}>
@@ -106,8 +107,8 @@ export default async function Home() {
 
         <section className="section about-section" id="sobre-mi">
           <div className="about-visual" data-reveal="left">
-            <div className="about-photo-wrap about-monogram">
-              <Image src="/assets/logo-gn.webp" width={400} height={400} alt="" unoptimized />
+            <div className="about-photo-wrap branded-photo">
+              <Image src="/assets/dra-glenys-biografia.webp" width={800} height={1000} alt="Dra. Glenys Nina Cuevas con uniforme fucsia" unoptimized />
             </div>
             <div className="credential-card">
               <span>Experiencia</span>
@@ -116,19 +117,24 @@ export default async function Home() {
             </div>
           </div>
           <div className="about-copy" data-reveal="right">
-            <p className="kicker">Sobre la doctora</p>
-            <h2>Una mirada integral a la salud y el crecimiento infantil</h2>
+            <p className="kicker">Sobre mí</p>
+            <h2>Soy la Dra. Glenys Nina Cuevas</h2>
             <p className="about-lead">
-              La Dra. Glenys Nina Cuevas es médico familiar y comunitaria, pediatra y
-              especialista en nutrición médica pediátrica. Con 18 años de ejercicio, combina el
-              seguimiento del desarrollo infantil con una orientación nutricional adaptada a la
-              realidad de cada familia.
+              Pediatra, especialista en nutrición clínica pediátrica y de adultos. Formada en
+              medicina familiar y comunitaria, tengo en cuenta la salud, los hábitos y el entorno
+              familiar de cada persona que atiendo.
+            </p>
+            <p className="about-nutrition">
+              En mi <strong>consulta privada de nutrición clínica</strong>, acompaño a las familias
+              en las distintas etapas del crecimiento de sus hijos y a los adultos que buscan mejorar
+              su salud nutricional y su calidad de vida. En cada etapa del proceso, te ofrezco un
+              seguimiento oportuno y ajusto las recomendaciones según tus necesidades y avances.
             </p>
             <blockquote className="about-quote">
               “Mi misión es acompañar a cada familia con ciencia y empatía, para que tomen decisiones
               informadas sobre la salud y la alimentación de sus hijos.”
             </blockquote>
-            <ol className="education-list" aria-label="Formación profesional" data-reveal-group>
+            <ol className="education-list" aria-label="Mi formación profesional" data-reveal-group>
               <li><span>2006</span><div><strong>Doctora en Medicina</strong><p>Universidad Autónoma de Santo Domingo (UASD).</p></div></li>
               <li><span>2013</span><div><strong>Medicina Familiar y Comunitaria</strong><p>Hospital Universitario 12 de Octubre, Madrid, España.</p></div></li>
               <li><span>2017</span><div><strong>Especialidad en Pediatría</strong><p>Hospital Infantil Dr. Robert Reid Cabral · UASD.</p></div></li>
@@ -206,6 +212,19 @@ export default async function Home() {
             ))}
           </ol>
           <a className="button button-green steps-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar mi primera consulta</a>
+        </section>
+
+        <section className="section nutrition-feature" aria-labelledby="nutrition-feature-title">
+          <div className="branded-photo">
+            <Image src="/assets/dra-glenys-nutricion.webp" width={840} height={630}
+              alt="La Dra. Glenys Nina Cuevas sostiene una manzana roja" unoptimized />
+          </div>
+          <div>
+            <p className="kicker">Nutrición en familia</p>
+            <h2 id="nutrition-feature-title">Ideas para la hora de comer</h2>
+            <p>Encuentra ideas de meriendas, guías de alimentación complementaria y consejos para formar hábitos en casa.</p>
+            <Link className="text-link" href="/blog/">Explorar el blog <span aria-hidden="true">→</span></Link>
+          </div>
         </section>
 
         <BlogSection initialPosts={posts} limit={3} />
