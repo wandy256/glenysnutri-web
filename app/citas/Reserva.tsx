@@ -49,11 +49,7 @@ export default function Reserva({ ensayo }: { ensayo: boolean }) {
     event.preventDefault();
     if (ocupado) return;
     const campos = Object.fromEntries(new FormData(event.currentTarget));
-    // Solo para una invitación temporal del consultorio. El servidor valida el vínculo y el SMS.
-    const invitacion = /^#prueba=([a-f0-9]{64})$/.exec(location.hash)?.[1];
-    const celular = String(campos.telefono).replace(/[ +().-]/g, "");
-    const numeroInvitado = invitacion && /^1?[2-9]\d{9}$/.test(celular);
-    if (paso === "solicitar" && !numeroInvitado && !/^1?(809|829|849)\d{7}$/.test(celular)) {
+    if (paso === "solicitar" && !/^(?:1)?(?:809|829|849)\d{7}$/.test(String(campos.telefono).replace(/[ +().-]/g,""))) {
       avisar("Escribe el número dominicano de 10 dígitos del tutor.");
       return;
     }
@@ -62,8 +58,7 @@ export default function Reserva({ ensayo }: { ensayo: boolean }) {
     try {
       if (ensayo && location.hostname !== "127.0.0.1") throw new Error();
       const datos = paso === "reservar" ? { sesion: sesion.current, dia }
-        : paso === "verificar" ? { reto: reto.current, codigo: campos.codigo }
-        : invitacion ? { ...campos, invitacion } : campos;
+        : paso === "verificar" ? { reto: reto.current, codigo: campos.codigo } : campos;
       const res = await fetch(ensayo ? "http://127.0.0.1:4188/" : api, {
         method: "POST", headers: { "Content-Type": "application/json" },
         cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
