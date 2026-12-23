@@ -1,13 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Contador, Motion } from "./Motion";
+import Navidad from "./Navidad";
 import { BlogSection, GallerySection, InstagramCarousel, NewsletterForm } from "./InteractiveSections";
 import { SiteFooter, SiteHeader, WhatsAppFloat } from "./SiteChrome";
 import { buildPostList } from "../lib/posts";
-import { CENTRO, DIRECCION, HORARIO, INSTAGRAM_URL, MAP_EMBED, MAP_URL, NUTRITION_WHATSAPP_URL, TELEFONO, WHATSAPP_URL } from "../lib/site";
+import { CENTRO, CITAS_WEB, DIRECCION, HORARIO, INSTAGRAM_URL, MAP_EMBED, MAP_URL, NUTRITION_WHATSAPP_URL, TELEFONO, WHATSAPP_URL } from "../lib/site";
 
 const preguntas: Array<{ p: string; r: string }> = [
-  { p: "¿Cómo agendo una consulta?", r: `Escríbenos por WhatsApp al ${TELEFONO}. Te respondemos para confirmar el día y la hora que mejor te convengan.` },
+  { p: "¿Cómo agendo una consulta?", r: CITAS_WEB
+    ? `Si tu hijo ya está registrado, elige Agendar consulta y reserva el día de pediatría. El turno se asigna al llegar. Para una primera visita o nutrición, escríbenos por WhatsApp al ${TELEFONO}.`
+    : `Escríbenos por WhatsApp al ${TELEFONO} para confirmar el día de tu visita.` },
   { p: "¿Qué días atiende la doctora?", r: `${HORARIO}, en el ${CENTRO}, ${DIRECCION}.` },
   { p: "¿Aceptan seguro médico (ARS)?", r: "Sí. La doctora acepta todas las ARS, incluidas las principales aseguradoras del país. Lleva tu carnet del seguro el día de la consulta." },
   { p: "¿Cuánto dura la consulta?", r: "La consulta pediátrica dura entre 15 y 30 minutos. La primera consulta de nutrición pediátrica, entre 30 y 40 minutos. La consulta nutricional para adultos, entre 45 minutos y 1 hora." },
@@ -37,7 +40,7 @@ const datosEstructurados = [
     alumniOf: ["Universidad Autónoma de Santo Domingo (UASD)", "Instituto Tecnológico de Santo Domingo (INTEC)"],
     address: { "@type": "PostalAddress", streetAddress: "Av. Constitución Sur no. 61, Centro Médico Constitución (CEMECO)", addressLocality: "San Cristóbal", addressCountry: "DO" },
     openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "08:00", closes: "13:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "08:00", closes: "16:00" },
       { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "16:00" },
     ],
     sameAs: [INSTAGRAM_URL],
@@ -72,14 +75,16 @@ export default async function Home() {
               <a className="button button-green" href={NUTRITION_WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar nutrición por WhatsApp</a>
               <a className="text-link" href="#primera-consulta">Cómo es tu primera consulta <span>→</span></a>
             </div>
+            {CITAS_WEB && <p style={{ marginTop: 22 }}><Link className="text-link" href="/citas/">Agendar cita pediátrica <span aria-hidden="true">→</span></Link></p>}
           </div>
 
           <div className="hero-visual" data-reveal="zoom">
             <div className="organic-shape" />
             <span className="float-dot fd-1" aria-hidden="true" /><span className="float-dot fd-2" aria-hidden="true" /><svg className="float-leaf" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M20 3C10 3 4 8 4 15c0 2 .6 3.6 1.4 4.8L3 22l1.4 1.4 2.4-2.5C8 21.6 9.6 22 11 22c7 0 11-7 9-19Zm-9 16.5c-1 0-2-.2-2.8-.7C11 16 13.7 13 17 10.5c-3.8 1.6-7 4.3-9.3 7.2A6.6 6.6 0 0 1 7 15c0-5 4-9 11-9.4.8 8-2.6 13.9-7 13.9Z"/></svg>
-            <div className="portrait-card branded-photo">
+            <div className="portrait-frame portrait-card branded-photo">
               <Image className="hero-photo" src="/assets/dra-glenys-portada.webp" width={900} height={1125} alt="Dra. Glenys Nina Cuevas con bata blanca" priority unoptimized />
             </div>
+            <Navidad />
             {ultimo ? (
               <a className="floating-story" href={`/blog/${ultimo.slug}/`}>
                 <span>Nuevo en el blog</span>
@@ -93,7 +98,7 @@ export default async function Home() {
         <section className="info-strip" aria-label="Datos de la consulta" data-reveal-group>
           <a className="info-card green-card" href="#contacto">
             <span className="info-icon" aria-hidden="true">◷</span>
-            <span><small>Horario</small><strong>Lunes 8:00 a. m. – 1:00 p. m.</strong><strong>Viernes desde 4:00 p. m.</strong></span>
+            <span><small>Horario</small><strong>Lunes 8:00 a. m. – 4:00 p. m.</strong><strong>Viernes desde 4:00 p. m.</strong></span>
           </a>
           <a className="info-card cream-card" href={MAP_URL} target="_blank" rel="noreferrer">
             <span className="info-icon" aria-hidden="true">⌖</span>
@@ -169,7 +174,8 @@ export default async function Home() {
                 <li>Prevención y orientación familiar</li>
                 <li>Seguimiento de salud y hábitos</li>
               </ul>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Consultar disponibilidad →</a>
+              {CITAS_WEB ? <Link href="/citas/">Agendar cita pediátrica →</Link> :
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Consultar disponibilidad →</a>}
             </article>
             <article className="specialty-card specialty-nutrition">
               <div className="specialty-number">02</div>

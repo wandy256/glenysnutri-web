@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticlePage } from "./ArticlePage";
+import { SiteFooter } from "../../SiteChrome";
 import { buildPost, buildPostList, buildPostSlugs } from "../../../lib/posts";
 import { SITE_URL, mediaUrl } from "../../../lib/api";
 
@@ -31,5 +32,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [post, lista] = await Promise.all([buildPost(slug), buildPostList()]);
-  return <ArticlePage slug={slug} initial={post} lista={lista} />;
+  // El año del pie se genera con el HTML, igual que en el inicio y el índice del blog.
+  return <ArticlePage slug={slug} initial={post} lista={lista} footer={<SiteFooter />} />;
 }

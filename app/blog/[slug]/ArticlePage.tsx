@@ -25,7 +25,12 @@ function elegirRelacionados(todos: Resumen[], actual: { slug: string; category: 
  * Página de artículo. Si viene `initial` (generado al publicar el sitio) se muestra al instante;
  * si no (artículo publicado después del último despliegue), se carga desde la API.
  */
-export function ArticlePage({ slug, initial = null, lista = [] }: { slug: string; initial?: Post | null; lista?: Resumen[] }) {
+export function ArticlePage({ slug, initial = null, lista = [], footer }: {
+  slug: string;
+  initial?: Post | null;
+  lista?: Resumen[];
+  footer?: React.ReactNode;
+}) {
   const [post, setPost] = useState<Post | null>(initial);
   const [todos, setTodos] = useState<Resumen[]>(lista);
   const [missing, setMissing] = useState(false);
@@ -88,7 +93,7 @@ export function ArticlePage({ slug, initial = null, lista = [] }: { slug: string
       </main>
     );
   }
-  return <><SiteHeader activo="blog" />{cuerpo}<SiteFooter /><WhatsAppFloat /></>;
+  return <><SiteHeader activo="blog" />{cuerpo}{footer ?? <SiteFooter />}<WhatsAppFloat /></>;
 }
 
 function Compartir({ titulo, url }: { titulo: string; url: string }) {

@@ -7,3 +7,7 @@ npm-debug.log*
 .env*
 next-env.d.ts
 *.tsbuildinfo
+
+# Código interno de reservas, gestionado en la nube de la agenda.
+/supabase/agenda/
+/supabase/functions/glenys-citas/

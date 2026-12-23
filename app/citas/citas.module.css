@@ -1,0 +1,59 @@
+.pagina {
+  width: min(1160px, 91%);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 96px) 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: start;
+  gap: clamp(32px, 7vw, 100px);
+  line-height: 1.65;
+}
+.intro { padding-top: 20px; }
+.intro h1 { font-size: clamp(46px, 5.2vw, 76px); margin-bottom: 24px; }
+.intro > p:not(:first-child) { color: var(--muted); font-size: 17px; }
+.lugar { margin-top: 32px; padding: 4px 0 4px 22px; border-left: 3px solid var(--pink); font-size: 15px; }
+.lugar p:last-child { margin-top: 12px; color: var(--green-dark); font-weight: 700; }
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px #48372b0b;
+  border-radius: 30px;
+  padding: clamp(24px, 3.4vw, 52px);
+  min-width: 0;
+}
+.panel h2 { font: 400 clamp(32px, 3vw, 44px)/1.1 "Fraunces", serif; letter-spacing: -.035em; outline: none; scroll-margin-top: 148px; }
+.panel h2::first-letter, .dias button::first-letter { text-transform: uppercase; }
+.paso { font-size: 12px; letter-spacing: .14em; font-weight: 700; text-transform: uppercase; color: var(--green-dark); margin-bottom: 10px; }
+.panel fieldset, .panel [role="status"] { display: grid; gap: 18px; min-width: 0; }
+.panel fieldset { margin-top: 16px; }
+.panel fieldset p, .ayuda, .panel small { color: var(--muted); }
+.nombres { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.panel label { display: block; font-size: 14px; font-weight: 700; }
+.panel input, .dias button { display: block; border: 1px solid #c7bbad; font-size: 16px; font-weight: 500; margin-top: 6px; width: 100%; padding: 11px 14px; background: white; border-radius: 12px; }
+.panel :is(input, button, a):focus-visible { outline: 3px solid #557c16; outline-offset: 3px; }
+.panel button { cursor: pointer; }
+.enviar { padding: 14px; border-radius: 15px; font-weight: 700; background: #507812; color: white; }
+.enviar:hover { background: #3c6008; }
+.panel button:disabled { opacity: .55; cursor: default; }
+.volver { color: var(--green-dark); font-size: 14px; text-decoration: underline; }
+.ayuda { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; }
+.dias { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.dias button { text-align: left; margin: 0; font-size: 14px; }
+.dias button:hover { border-color: var(--green-dark); }
+.dias button[aria-pressed="true"] { background: var(--green-pale); border-color: var(--green-dark); box-shadow: inset 0 0 0 1px var(--green-dark); font-weight: 700; }
+.panel fieldset .error, .demo { padding: 12px 16px; border-radius: 12px; color: #8b2141; background: var(--blush); font-size: 14px; }
+.demo { margin-bottom: 22px; }
+@media (max-width: 900px) {
+  .pagina { grid-template-columns: 1fr; max-width: 580px; padding-top: 32px; gap: 24px; }
+  .intro { padding: 0; }
+  .intro h1 { margin-bottom: 12px; }
+  .intro > p:not(:first-child) { font-size: 15px; }
+  .lugar { margin-top: 16px; padding-left: 12px; font-size: 13px; }
+  .lugar p:last-child { margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  .nombres { grid-template-columns: 1fr; }
+  .dias button { padding: 8px 5px; text-align: center; font-size: 13px; }
+  .dias button strong { display: block; }
+  .panel { padding: 21px; }
+}

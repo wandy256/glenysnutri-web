@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CENTRO, HORARIO_CORTO, INSTAGRAM_URL, MAP_URL, TELEFONO, WHATSAPP_URL, whatsapp } from "../lib/site";
+import { TemporadaNavidena } from "./Navidad";
+import { CENTRO, CITAS_WEB, HORARIO_CORTO, INSTAGRAM_URL, MAP_URL, TELEFONO, WHATSAPP_URL, whatsapp } from "../lib/site";
 
 type Seccion = "inicio" | "blog";
 
@@ -16,6 +17,7 @@ const enlaces = [
 export function SiteHeader({ activo = "inicio" }: { activo?: Seccion }) {
   return (
     <>
+      <TemporadaNavidena />
       <div className="top-bar">
         <span><b>Horario</b> {HORARIO_CORTO}</span>
         <a className="top-bar-place" href={MAP_URL} target="_blank" rel="noreferrer">{CENTRO}, San Cristóbal</a>
@@ -29,11 +31,13 @@ export function SiteHeader({ activo = "inicio" }: { activo?: Seccion }) {
           {enlaces.map((e) => <Link key={e.href} className={e.seccion === activo ? "active" : ""} href={e.href}>{e.texto}</Link>)}
         </nav>
         <div className="header-actions">
-          <a className="button button-pink" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar consulta</a>
+          {CITAS_WEB ? <Link className="button button-pink" href="/citas/">Agendar consulta</Link> :
+            <a className="button button-pink" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar consulta</a>}
         </div>
         <details className="mobile-menu">
           <summary aria-label="Abrir menú">Menú</summary>
           <nav aria-label="Navegación móvil">
+            {CITAS_WEB && <Link href="/citas/">Agendar cita pediátrica</Link>}
             {enlaces.map((e) => <Link key={e.href} href={e.href}>{e.texto}</Link>)}
             <a className="mobile-menu-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar por WhatsApp</a>
           </nav>
@@ -63,6 +67,7 @@ export function SiteFooter() {
         <p>Pediatría y nutrición clínica en San Cristóbal.</p>
       </div>
       <nav aria-label="Enlaces del pie">
+        {CITAS_WEB && <Link href="/citas/">Agendar cita pediátrica</Link>}
         <Link href="/#sobre-mi">Sobre mí</Link>
         <Link href="/#primera-consulta">Tu primera consulta</Link>
         <Link href="/#preguntas">Preguntas frecuentes</Link>
